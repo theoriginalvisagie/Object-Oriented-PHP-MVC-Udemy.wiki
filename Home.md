@@ -1,1 +1,1 @@
-Section 1: Intro To OOP.
+Section 1: [Intro To OOP](https://github.com/theoriginalvisagie/Object-Oriented-PHP-MVC-Udemy/wiki/Section-1---Intro-To-OOP).
