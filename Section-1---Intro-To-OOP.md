@@ -47,7 +47,7 @@ When we call this class the default `$name` property will be "Your name", but we
 ```php
 <?php
   $user = new User();
-  &user->name = "John Doe";
+  $user->name = "John Doe";
 ?>
 ```
 
