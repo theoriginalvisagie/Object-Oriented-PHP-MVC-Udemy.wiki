@@ -92,3 +92,43 @@ $ferarri->setWheelSize("22inch");
 $ferarri->setPaintColor("Green");
 $ferarri->setNumDoors("2");
 ```
+
+## Constructors & Destructures:
+
+Constructors and destructors are special methods used within a class to initialise and clean up objects of that class. Constructors are called when an object is created, and destructors are called when the object is no longer needed or when the script ends. Let's use the `Car` class as an example to illustrate how constructors and destructors work in PHP:
+
+```php
+class Car {
+    private $make;
+    private $model;
+    private $year;
+
+    // Constructor
+    public function __construct($make, $model, $year) {
+        $this->make = $make;
+        $this->model = $model;
+        $this->year = $year;
+
+        echo "Car object has been created: {$this->make} {$this->model} ({$this->year})\n";
+    }
+
+    // Destructor
+    public function __destruct() {
+        echo "Car object has been destroyed: {$this->make} {$this->model} ({$this->year})\n";
+    }
+
+    // Other methods...
+}
+```
+
+In this example, we have a `Car class` with a constructor and a destructor. The constructor takes three arguments: $make, $model, and $year. When an object of the Car class is created, the constructor is automatically called, initialising the object with the given make, model, and year, and echoing a message to indicate that the object has been created.
+
+The destructor doesn't take any arguments. When the `Car object` is no longer needed (e.g., when it goes out of scope or when the script ends), the destructor is automatically called, and a message is echoed to indicate that the object has been destroyed:
+
+```php
+$car1 = new Car('Toyota', 'Corolla', 2020);
+// Output: Car object has been created: Toyota Corolla (2020)
+
+unset($car1);
+// Output: Car object has been destroyed: Toyota Corolla (2020)
+```
