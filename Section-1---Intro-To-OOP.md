@@ -132,3 +132,69 @@ $car1 = new Car('Toyota', 'Corolla', 2020);
 unset($car1);
 // Output: Car object has been destroyed: Toyota Corolla (2020)
 ```
+
+## Access Modifiers, Getters & Setters:
+
+Access modifiers in PHP are used to control the visibility and accessibility of class properties and methods. There are three access modifiers in PHP: `public`, `private`, and `protected`.
+
+1) `public`: A property or method declared as public can be accessed from anywhere, including within the class itself, from child classes, and from instances of the class (objects).
+
+```php
+class MyClass {
+    public $publicVar = 'I am a public variable';
+
+    public function publicMethod() {
+        echo 'I am a public method';
+    }
+}
+
+$obj = new MyClass();
+echo $obj->publicVar; // Output: I am a public variable
+$obj->publicMethod(); // Output: I am a public method
+```
+
+2) `private`: A property or method declared as private can only be accessed within the class itself. It cannot be accessed from child classes or from instances of the class (objects).
+
+```php
+class MyClass {
+    private $privateVar = 'I am a private variable';
+
+    private function privateMethod() {
+        echo 'I am a private method';
+    }
+
+    public function accessPrivate() {
+        echo $this->privateVar;
+        $this->privateMethod();
+    }
+}
+
+$obj = new MyClass();
+// echo $obj->privateVar; // This would result in a fatal error
+// $obj->privateMethod(); // This would result in a fatal error
+$obj->accessPrivate(); // Output: I am a private variable I am a private method
+```
+
+3) `protected`: A property or method declared as protected can be accessed within the class itself and from child classes, but not from instances of the class (objects).
+
+```php
+class MyClass {
+    protected $protectedVar = 'I am a protected variable';
+
+    protected function protectedMethod() {
+        echo 'I am a protected method';
+    }
+}
+
+class ChildClass extends MyClass {
+    public function accessProtected() {
+        echo $this->protectedVar;
+        $this->protectedMethod();
+    }
+}
+
+$obj = new ChildClass();
+// echo $obj->protectedVar; // This would result in a fatal error
+// $obj->protectedMethod(); // This would result in a fatal error
+$obj->accessProtected(); // Output: I am a protected variable I am a protected method
+```
