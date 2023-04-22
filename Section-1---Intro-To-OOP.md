@@ -51,4 +51,44 @@ When we call this class the default `$name` property will be "Your name", but we
 ?>
 ```
 
-Here we are creating a new instance by using the `new` keyword and then naming this instance `$user`. We then tell php that the `$name` property of the class needs to be overridden to "John Doe""
+Here we are creating a new instance by using the `new` keyword and then naming this instance `$user`. We then tell php that the `$name` property of the class needs to be overridden to "John Doe".
+
+Methods are functions contained with in a class. By using our example above with the car we can created different methods:
+
+```php
+<?php
+  class Car{
+    public $typeOfCar = 'Ford';
+    public $wheelSize = '14inch';
+    public $paintColor = 'Red';
+    public $numDoors = '4';
+   
+    function setTypeOfCar($typeOfCar){
+      $this->typeOfCar = $typeOfCar;
+    }
+
+    function setWheelSize($wheelSize){
+      $this->wheelSize = $wheelSize;
+    }
+
+    function setPaintColor($paintColor){
+      $this->paintColor = $paintColor;
+    }
+
+    function setNumDoors($numDoors){
+      $this->numDoors = $numDoors;
+    }
+  }
+?>
+```
+
+Here we have 4 methods `setTypeOfCar()`,`setWheelSize()`,`setPaintColor()`,`setnumDoors()` each of them doing what the name says. We have declared default properties for each of these methods at the top of the class, but now we can customise our car as follows:
+
+```php
+$ferarri = new Car();
+
+$ferarri->setTypeOfCar("Ferarri");
+$ferarri->setWheelSize("22inch");
+$ferarri->setPaintColor("Green");
+$ferarri->setNumDoors("2");
+```
