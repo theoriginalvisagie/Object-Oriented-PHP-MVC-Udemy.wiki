@@ -133,7 +133,7 @@ unset($car1);
 // Output: Car object has been destroyed: Toyota Corolla (2020)
 ```
 
-## Access Modifiers, Getters & Setters:
+## Access Modifiers:
 
 Access modifiers in PHP are used to control the visibility and accessibility of class properties and methods. There are three access modifiers in PHP: `public`, `private`, and `protected`.
 
@@ -198,3 +198,64 @@ $obj = new ChildClass();
 // $obj->protectedMethod(); // This would result in a fatal error
 $obj->accessProtected(); // Output: I am a protected variable I am a protected method
 ```
+
+##  Getters & Setters:
+
+Getters and setters are methods in PHP classes that allow you to access and modify class properties in a controlled manner. They are used to implement encapsulation, which is a fundamental principle of object-oriented programming. By using getters and setters, you can validate data, control access, and enforce certain constraints when dealing with class properties:
+
+```php
+class Person {
+    private $name;
+    private $age;
+
+    // Getter for the name property
+    public function getName() {
+        return $this->name;
+    }
+
+    // Setter for the name property
+    public function setName($name) {
+        if (!empty($name)) {
+            $this->name = $name;
+        } else {
+            echo "Name cannot be empty.\n";
+        }
+    }
+
+    // Getter for the age property
+    public function getAge() {
+        return $this->age;
+    }
+
+    // Setter for the age property
+    public function setAge($age) {
+        if ($age >= 0 && $age <= 120) {
+            $this->age = $age;
+        } else {
+            echo "Age must be between 0 and 120.\n";
+        }
+    }
+}
+```
+
+In this example, we have a `Person class` with private properties `$name` and `$age`. Instead of accessing these properties directly, we use getters (`getName()` and `getAge()`) and setters (`setName()` and `setAge()`) to access and modify their values.
+
+The getters simply return the current value of the property, while the setters perform validation before setting the property's value. For example, `setName()` ensures that the name is not empty, and `setAge()` ensures that the age is between 0 and 120.
+
+Here's an example of how to use the Person class:
+
+```php
+$person = new Person();
+
+$person->setName('John Doe');
+$person->setAge(30);
+
+echo 'Name: ' . $person->getName() . "\n"; // Output: Name: John Doe
+echo 'Age: ' . $person->getAge() . "\n";   // Output: Age: 30
+
+$person->setName('');               // Output: Name cannot be empty.
+$person->setAge(-5);                // Output: Age must be between 0 and 120.
+$person->setAge(125);               // Output: Age must be between 0 and 120.
+```
+
+In this example, we create a Person object and use the setters to set the name and age. Then, we use the getters to retrieve and display the name and age. Finally, we try to set invalid values for the name and age, and the setters prevent these values from being assigned to the properties.
