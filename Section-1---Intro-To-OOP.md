@@ -29,3 +29,26 @@ Our basic structure/class of our car is as follows:
  - standard headlights
 
 When we create an instance of our class/object, we essentially "copy" the basic structure and then we can create a Ferrari instance of our class.
+
+## Classes, Properties & Methods:
+
+Let's look at an example of creating a class:
+```php
+<?php
+  class User{
+    public $name = 'Your name';
+  }
+?>
+```
+
+In the above example we created a class with the name of `User` and it has a property of `$name`.
+When we call this class the default `$name` property will be "Your name", but we can create a different instance of this class that does not call the default property.
+
+```php
+<?php
+  $user = new User();
+  &user->name = "John Doe";
+?>
+```
+
+Here we are creating a new instance by using the `new` keyword and then naming this instance `$user`. We then tell php that the `$name` property of the class needs to be overridden to "John Doe""
