@@ -259,3 +259,88 @@ $person->setAge(125);               // Output: Age must be between 0 and 120.
 ```
 
 In this example, we create a Person object and use the setters to set the name and age. Then, we use the getters to retrieve and display the name and age. Finally, we try to set invalid values for the name and age, and the setters prevent these values from being assigned to the properties.
+
+## Inheritance & Implementation:
+
+Inheritance and implementation in PHP are concepts used in object-oriented programming to promote code reusability and modularity.
+
+1) Inheritance: Inheritance allows a class (child class) to inherit properties and methods from another class (parent class). This enables code reusability by allowing you to create a new class that extends the functionality of an existing class without modifying the original class:
+
+```php
+// Parent class
+class Animal {
+    protected $name;
+
+    public function __construct($name) {
+        $this->name = $name;
+    }
+
+    public function speak() {
+        echo "I am an animal and my name is {$this->name}.\n";
+    }
+}
+
+// Child class
+class Dog extends Animal {
+    public function speak() {
+        echo "Woof! I am a dog and my name is {$this->name}.\n";
+    }
+}
+
+$animal = new Animal('Buddy');
+$animal->speak(); // Output: I am an animal and my name is Buddy.
+
+$dog = new Dog('Max');
+$dog->speak(); // Output: Woof! I am a dog and my name is Max.
+```
+
+In this example, we have a parent class `Animal` and a child class `Dog` that inherits from `Animal` by using the `extends` keyword. The child class `Dog` inherits the constructor and the `speak()` method from the parent class but overrides the `speak()` method to provide its own implementation.
+
+2) Implementation: Implementation refers to the process of providing concrete implementations for the methods declared in an interface. In PHP, interfaces are used to define a contract or a blueprint for a class, specifying what methods the class must implement. A class can implement an interface by using the `implements` keyword.
+
+Here's an example of implementation in PHP:
+
+```php
+// Interface
+interface Drawable {
+    public function draw();
+}
+
+// Class implementing the Drawable interface
+class Circle implements Drawable {
+    private $radius;
+
+    public function __construct($radius) {
+        $this->radius = $radius;
+    }
+
+    public function draw() {
+        echo "Drawing a circle with radius {$this->radius}.\n";
+    }
+}
+
+// Class implementing the Drawable interface
+class Rectangle implements Drawable {
+    private $width;
+    private $height;
+
+    public function __construct($width, $height) {
+        $this->width = $width;
+        $this->height = $height;
+    }
+
+    public function draw() {
+        echo "Drawing a rectangle with width {$this->width} and height {$this->height}.\n";
+    }
+}
+
+$circle = new Circle(5);
+$circle->draw(); // Output: Drawing a circle with radius 5.
+
+$rectangle = new Rectangle(10, 20);
+$rectangle->draw(); // Output: Drawing a rectangle with width 10 and height 20.
+```
+
+In this example, we have an interface `Drawable` that defines a single method `draw()`. We also have two classes, `Circle` and `Rectangle`, which both implement the Drawable interface by providing their own implementations for the `draw()` method. This guarantees that both classes have a `draw()` method, which is useful when working with collections of drawable objects.
+
+In summary, inheritance and implementation in PHP allow you to create modular, reusable, and maintainable code by reusing properties and methods from parent classes and implementing methods from interfaces.
