@@ -344,3 +344,103 @@ $rectangle->draw(); // Output: Drawing a rectangle with width 10 and height 20.
 In this example, we have an interface `Drawable` that defines a single method `draw()`. We also have two classes, `Circle` and `Rectangle`, which both implement the Drawable interface by providing their own implementations for the `draw()` method. This guarantees that both classes have a `draw()` method, which is useful when working with collections of drawable objects.
 
 In summary, inheritance and implementation in PHP allow you to create modular, reusable, and maintainable code by reusing properties and methods from parent classes and implementing methods from interfaces.
+
+## Static Methods & Properties:
+
+In PHP, static methods and properties are elements of a class that can be accessed directly, without creating an instance of the class. They are prefixed with the keyword `static` and belong to the class itself, not to any particular instance of the class. This makes them ideal for utility functions and global data that doesn't need to be associated with specific objects.
+
+1) Static Properties:
+Static properties are used to store class-level data, which is shared among all instances of a class. To declare a static property, you use the `static` keyword followed by the property's visibility (public, protected, or private) and the property's name. To access a static property, you use the class name followed by the scope resolution operator `::` and the property name.
+
+```php
+class MyClass {
+    public static $myStaticProperty = "Hello, World!";
+}
+
+echo MyClass::$myStaticProperty; // Output: Hello, World!
+```
+
+2) Static Methods:
+Static methods are functions that belong to a class but do not require an instance of the class to be called. Like static properties, static methods are defined using the `static` keyword followed by the method's visibility (public, protected, or private) and the method's name. To call a static method, you use the class name followed by the scope resolution operator `::` and the method name.
+
+```php
+class MyClass {
+    public static function myStaticMethod() {
+        return "Hello, World!";
+    }
+}
+
+echo MyClass::myStaticMethod(); // Output: Hello, World!
+```
+
+Keep in mind that static methods cannot access non-static properties and methods, as they are not associated with any instance of the class. If you need to access an instance-specific property or method, you should create an instance of the class and use instance methods and properties instead.
+
+Static methods and properties are useful in certain situations. You might consider using them when:
+
+1) Utility functions: 
+If you have a function that doesn't depend on the state of an object and performs a generic operation, you can make it a static method. This avoids the need to create an instance of the class just to call that method. For example, utility functions for data validation, string manipulation, or mathematical calculations can be static methods.
+
+```php
+class StringUtil {
+    public static function toUpperCase($str) {
+        return strtoupper($str);
+    }
+}
+
+echo StringUtil::toUpperCase('hello'); // Output: HELLO
+```
+
+2) Singelton patter:
+In some cases, you may want to limit a class to a single instance. By using static properties and methods, you can implement the Singleton pattern, ensuring that only one instance of the class exists.
+
+```php
+class Singleton {
+    private static $instance;
+
+    private function __construct() {}
+
+    public static function getInstance() {
+        if (self::$instance === null) {
+            self::$instance = new self();
+        }
+        return self::$instance;
+    }
+}
+
+$instance1 = Singleton::getInstance();
+$instance2 = Singleton::getInstance();
+var_dump($instance1 === $instance2); // Output: bool(true)
+```
+
+3) Global state or configuration: 
+Static properties can be used to store global state or configuration data that should be shared among all instances of a class. For example, you might use a static property to store a database connection or a configuration setting.
+
+```php
+class Database {
+    private static $connection;
+
+    public static function setConnection($connection) {
+        self::$connection = $connection;
+    }
+
+    public static function getConnection() {
+        return self::$connection;
+    }
+}
+
+Database::setConnection($myConnection);
+$connection = Database::getConnection();
+```
+
+4) Constants: 
+PHP allows you to define class constants using the `const` keyword. Although not exactly static properties, class constants serve a similar purpose, allowing you to store constant values that are shared among all instances of a class. Use constants for values that do not change during the execution of a script.
+
+```php
+class Constants {
+    const PI = 3.14159265359;
+}
+
+echo Constants::PI; // Output: 3.14159265359
+```
+
+Remember that static methods and properties have some limitations, such as not being able to access non-static properties and methods. Use them judiciously, and prefer instance methods and properties when you need to work with object-specific state or behavior.
