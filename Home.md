@@ -1,2 +1,2 @@
-Section 1: [Intro To OOP](https://github.com/theoriginalvisagie/Object-Oriented-PHP-MVC-Udemy/wiki/Section-1---Intro-To-OOP).
-Section 2: [Model-View-Controller](https://github.com/theoriginalvisagie/Object-Oriented-PHP-MVC-Udemy/wiki/Section-2-MVC)
+- Section 1: [Intro To OOP](https://github.com/theoriginalvisagie/Object-Oriented-PHP-MVC-Udemy/wiki/Section-1---Intro-To-OOP).
+- Section 2: [Model-View-Controller](https://github.com/theoriginalvisagie/Object-Oriented-PHP-MVC-Udemy/wiki/Section-2-MVC)
