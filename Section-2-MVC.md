@@ -44,3 +44,8 @@ In summary, the MVC pattern enables a clear separation of concerns, making it ea
     - views
     - .htacess
   - public
+    - css
+    - js
+    - .htaccess
+    - index.php
+  - .htaccess
