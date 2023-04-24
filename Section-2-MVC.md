@@ -33,3 +33,14 @@ To better illustrate MVC, let's consider a simple blog application example:
 In summary, the MVC pattern enables a clear separation of concerns, making it easier to manage, modify, and test different parts of the application independently.
 
 ![Model1](https://user-images.githubusercontent.com/67701001/233927542-54af5375-d94a-4e17-a7cb-affa23312a90.png)
+
+## Folder Structure:
+
+> MVC
+> > app
+>>> conifig
+>>> controllers
+>>> libraries
+>>> views
+>>> .htacess
+> > public
