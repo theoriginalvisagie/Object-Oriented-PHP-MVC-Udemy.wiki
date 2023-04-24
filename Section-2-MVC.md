@@ -36,11 +36,11 @@ In summary, the MVC pattern enables a clear separation of concerns, making it ea
 
 ## Folder Structure:
 
-> MVC
-> > app
->>> conifig
->>> controllers
->>> libraries
->>> views
->>> .htacess
-> > public
+- MVC
+  - app
+    - config
+    - controllers
+    - libraries
+    - views
+    - .htacess
+  - public
