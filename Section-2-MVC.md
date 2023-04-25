@@ -201,3 +201,45 @@ class Pages{
   }
 }
 ```
+
+## Methods & Parameters:
+
+In the code above that we created for the `cotroller.php` there is this block of code:
+
+```php
+//Require Controller
+    require_once("../app/controllers/".$this->currentController.".php");
+
+    $this->currentController = new $this->currentController;
+
+     //Check for second param -> method to be called
+     if(isset($url[1])){
+       //Check to see if method exists
+       if(method_exists($this->currentController, $url[1])){
+          $this->currentMethod = $url[1];
+           unset($url[1]);
+        }
+     }
+```
+
+Within this code we are looking/doing the following:
+
+1) `require_once("../app/controllers/".$this->currentController.".php");`
+This line uses the `require_once` statement to include the PHP file for the specified controller. The file path is constructed by concatenating the base path `"../app/controllers/"`, the name of the controller in `$this->currentController`, and the file extension `".php"`.
+
+2) `$this->currentController = new $this->currentController;`
+This line creates a new instance of the controller class and assigns it to the `$this->currentController` property. The new keyword is used to instantiate the class, whose name is stored in the `$this->currentController` property.
+
+3) `if(isset($url[1])){ ... }`
+This conditional checks if the second element of the `$url` array is set. If it is, it means that there might be a method to be called in the controller.
+
+4) `if(method_exists($this->currentController, $url[1])){ ... }`
+This conditional checks if the method specified in `$url[1]` actually exists within the instantiated controller. The `method_exists` function returns true if the method exists and false otherwise.
+
+5) `$this->currentMethod = $url[1];`
+If the method exists, this line assigns the method name to the `$this->currentMethod` property.
+
+6) `unset($url[1]);`
+This line removes the method name from the `$url` array by unsetting its second element (i.e., the method name). This is typically done to clean up the array and leave only the remaining parameters that might be passed to the method.
+
+Overall, this code snippet is responsible for loading and instantiating the correct controller and determining the method to be called based on the provided URL.
