@@ -180,3 +180,14 @@ Next open the `core.php` file and add the following:
     }
 ?>
 ```
+
+In order for us to use the core functionality we need to instantiate it in our public `index.php` file:
+
+```php
+<?php
+    require_once("../app/bootstrap.php");
+
+    //Init core lib
+    $init = new Core;
+?>
+```
