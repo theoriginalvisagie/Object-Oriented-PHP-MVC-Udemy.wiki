@@ -46,7 +46,7 @@ In summary, the MVC pattern enables a clear separation of concerns, making it ea
       - controller.php // lodes models from other views
     - views
     - helpers
-    - .htacess
+    - .htacess // Options - Indexes
     - bootstrap.php // includes file
   - public
     - css
