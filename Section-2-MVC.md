@@ -191,3 +191,13 @@ In order for us to use the core functionality we need to instantiate it in our p
     $init = new Core;
 ?>
 ```
+
+Next head over to your `controllers` folder and create a file called `Pages.php`. This is the default file that will be loaded if the system cannot find the controller specified in the url:
+
+```php
+class Pages{
+  public function __construct(){
+    echo "Pages Loaded";
+  }
+}
+```
