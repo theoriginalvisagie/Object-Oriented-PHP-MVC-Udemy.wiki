@@ -110,3 +110,27 @@ Head over to the `index.php` file you created and add the following:
 ```
 
 This reads and displays the data we passed into the view from our controller.
+
+# Config:
+
+We are going to define a couple of things in `config.php` that we will use throughout the application. This makes it easier for us to change things in one place.
+
+```php
+<?php
+    //App Root
+    define("APPROOT",dirname(dirname(__FILE__))) ;
+    // URL Root
+    define("URLROOT","http://localhost/mvc") ;
+    // Site Name
+    define("SITENAME","MVC");
+
+    /*=====[DB PARAMS]=====*/
+    define("DB_HOST","localhost");
+    define("DB_USER","root");
+    define("DB_PASS","");
+    define("DB_NAME","tmvc");
+    /*==========*/
+?>
+```
+
+Don't forget to include it in your `bootstrap.php` file
