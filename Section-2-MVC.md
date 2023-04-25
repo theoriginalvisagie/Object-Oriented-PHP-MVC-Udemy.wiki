@@ -34,7 +34,13 @@ In summary, the MVC pattern enables a clear separation of concerns, making it ea
 
 ![Model1](https://user-images.githubusercontent.com/67701001/233927542-54af5375-d94a-4e17-a7cb-affa23312a90.png)
 
+
+# Creating Your Own MVC project:
+
+Most languages can follow the MVC patter, but we are specifically going to look at how to do it in PHP. A lot of modern tech uses principles from MVC such as Laravel, CodeIgniter, Symphony etc.
+
 ## Folder Structure:
+First thing is first we will set up a folder structure as below and then start working through the files to build up our framework.
 
 - MVC
   - app
@@ -57,3 +63,5 @@ In summary, the MVC pattern enables a clear separation of concerns, making it ea
     - .htaccess
     - index.php
   - .htaccess
+
+## Directing Everything Through `Index.php`;
