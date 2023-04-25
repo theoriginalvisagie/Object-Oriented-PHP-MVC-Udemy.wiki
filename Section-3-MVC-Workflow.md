@@ -134,3 +134,19 @@ We are going to define a couple of things in `config.php` that we will use throu
 ```
 
 Don't forget to include it in your `bootstrap.php` file
+
+Within the `bootstrap.php` file, we can very quickly end up in a position where we have hundreds of includes. PHP has a function called `spl_autoload_register()`. This includes your files for you. The only prerequisite is that the file name needs to match the class name in both spelling and case.
+
+Change your `bootstrap.php` to the following:
+
+```php
+<?php
+    // Config
+    require_once("config/config.php");
+
+    // Autoload core libs
+    spl_autoload_register(function($classname){
+        require_once("libraries/".$classname.".php");
+    });
+?>
+```
