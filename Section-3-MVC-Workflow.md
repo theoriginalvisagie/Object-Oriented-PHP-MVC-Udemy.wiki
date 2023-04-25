@@ -150,3 +150,30 @@ Change your `bootstrap.php` to the following:
     });
 ?>
 ```
+
+# Header & Footers:
+
+Here we are going to work on our Headers and footers so that we do not need to write the code in every file that needs it. We build them in one place and then include them everywhere.
+
+In our `views` folder we will created a new subfolder called `inc` and then we created two files called `header.php` and `footer.php`
+
+### header.php
+```php
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="<?php echo URLROOT;?> /css/style.css">
+    <title><?php echo SITENAME;?></title>
+</head>
+<body>
+```
+
+### footer.php
+```php
+    <script src="<?php echo URLROOT;?> /js/main.js"></script>
+</body>
+</html>
+```
