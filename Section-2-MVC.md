@@ -64,14 +64,17 @@ First thing is first we will set up a folder structure as below and then start w
     - index.php
   - .htaccess
 
-## Directing Everything Through `Index.php`;
+## Directing Everything Through `index.php`;
 
 We want to direct everything through the `index.php` file in our public folder. We do this by using a `.htaccess` file. We will create the file in our public folder:
 
 ```htaccess
 <IfModule mod_rewrite.c>
+  Options -Mutliviews
   RewriteEngine on
-  RewriteRule ^$ public/ [L]
-  RewriteRule (.*) public/$1 [L]
+  RewriteBase /mvc/public
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
 </IfModule>
 ```
