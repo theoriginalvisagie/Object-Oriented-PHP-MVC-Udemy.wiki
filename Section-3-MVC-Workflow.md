@@ -1,6 +1,6 @@
 We will continue expanding on our build that we stared in [Section 2][https://github.com/theoriginalvisagie/Object-Oriented-PHP-MVC-Udemy/wiki/Section-2-MVC]
 
-# Controller.php
+# Base Controller Class:
 We are going to move to our `Controller.php` file in the `libraries` folder. This is our base controller for our framework. All the controllers we create are goign to `extend` this controller.
 
 ```php
