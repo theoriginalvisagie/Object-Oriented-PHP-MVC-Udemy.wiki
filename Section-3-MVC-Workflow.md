@@ -177,3 +177,11 @@ In our `views` folder we will created a new subfolder called `inc` and then we c
 </body>
 </html>
 ```
+
+With all the views we create we will need to include our header and footer:
+
+```php
+<?php require_once(APPROOT."/views/inc/header.php");?>
+<h1><?php echo $data["title"];?></h1>
+<?php require_once(APPROOT."/views/inc/footer.php");?>
+```
