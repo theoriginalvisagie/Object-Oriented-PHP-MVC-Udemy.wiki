@@ -89,3 +89,24 @@ After we have built the above code we can head back to our `Pages.php` file with
     }
 ?>
 ```
+
+# Loading Views:
+
+For each controller that we create we will create a file in our `views` folder. As you can see from the last snippet of code we have two functions: `index' and `about`. We can go ahead into our `views` folder and create a new subfolder called `pages` and within that we create two more files, `index.php` and about.php`.
+
+Our functions, take in two parameters, `$view` and `$data`. Look at the below code:
+```php
+ public function index(){
+   $data = array("tile"=>"Welcome");
+   $this->view("pages/index",$data);
+ }
+```
+
+Here we are passing the view we want to access to our `view` controller along with the data it needs to use.
+
+Head over to the `index.php` file you created and add the following:
+```php
+<h1><?php echo $data["title"];?></h1>
+```
+
+This reads and displays the data we passed into the view from our controller.
