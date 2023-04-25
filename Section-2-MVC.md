@@ -65,3 +65,13 @@ First thing is first we will set up a folder structure as below and then start w
   - .htaccess
 
 ## Directing Everything Through `Index.php`;
+
+We want to direct everything through the `index.php` file in our public folder. We do this by using a `.htaccess` file. We will create the file in our public folder:
+
+```htaccess
+<IfModule mod_rewrite.c>
+  RewriteEngine on
+  RewriteRule ^$ public/ [L]
+  RewriteRule (.*) public/$1 [L]
+</IfModule>
+```
