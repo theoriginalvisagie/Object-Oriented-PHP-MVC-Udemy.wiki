@@ -41,11 +41,19 @@ In summary, the MVC pattern enables a clear separation of concerns, making it ea
     - config
     - controllers
     - libraries
+      - core.php // creates array from url
+      - database.php // CRUD applications for db (model uses this)
+      - controller.php // lodes models from other views
     - views
+    - helpers
     - .htacess
+    - bootstrap.php // includes file
   - public
     - css
+      - style.css
     - js
+      - main.js
+    - img
     - .htaccess
     - index.php
   - .htaccess
