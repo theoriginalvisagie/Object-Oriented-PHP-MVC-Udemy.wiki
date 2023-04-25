@@ -78,3 +78,11 @@ We want to direct everything through the `index.php` file in our public folder. 
   RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
 </IfModule>
 ```
+
+Since we have a `bootstrap.php` file in our app where all our includes are going to be, we will call that file in our `index.php` file:
+
+```php
+<?php
+  require_once("../app/bootstrap.php");
+?>
+```
