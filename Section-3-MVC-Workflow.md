@@ -1,7 +1,9 @@
 We will continue expanding on our build that we stared in [Section 2][https://github.com/theoriginalvisagie/Object-Oriented-PHP-MVC-Udemy/wiki/Section-2-MVC]
 
 # Base Controller Class:
-We are going to move to our `Controller.php` file in the `libraries` folder. This is our base controller for our framework. All the controllers we create are goign to `extend` this controller.
+We are going to move to our `Controller.php` file in the `libraries` folder. This is our base controller for our framework. All the controllers we create are going to `extend` this controller.
+
+The code defines a PHP class called Controller, which appears to be the base controller for a simple web application. The Controller class is responsible for loading models and views, making it easier to build an application following the Model-View-Controller (MVC) pattern.
 
 ```php
 <?php
@@ -34,5 +36,56 @@ We are going to move to our `Controller.php` file in the `libraries` folder. Thi
 
     
     
+?>
+```
+
+Here is a breakdown of what is happening:
+
+1) `class Controller { ... }`
+This line defines a new class called Controller.
+
+2) `public function model($model) { ... }`
+This method, model, is used to load a model in the application. It accepts a single argument, $model, which should be the name of the model to be loaded.
+
+3) `require_once("../app/models/".$model.".php");`
+This line uses the `require_once` statement to include the PHP file for the specified model. The file path is constructed by concatenating the base path `"../app/models/"`, the name of the model in `$model`, and the file extension `".php"`.
+
+4) `return new $model();`
+This line creates a new instance of the model class and returns it. The new keyword is used to instantiate the class, whose name is stored in the `$model` variable.
+
+5) `public function view($view, $data = array()) { ... }`
+This method, view, is used to load a view in the application. It accepts two arguments: `$view`, which is the name of the view to be loaded, and `$data`, which is an optional array of data to be passed to the view. If no data is provided, it defaults to an empty array.
+
+6) `if(file_exists("../app/views/".$view.".php")) { ... } else { ... }`
+This conditional checks if the specified view file exists by using the `file_exists` function. If the file exists, it will include the file using the `require_once` statement; otherwise, it will terminate the script execution with an error message.
+
+7) `require_once("../app/views/".$view.".php");`
+This line uses the `require_once` statement to include the PHP file for the specified view. The file path is constructed by concatenating the base path `"../app/views/"`, the name of the view in `$view`, and the file extension `".php"`.
+
+8) `die("View does not exist.");`
+If the specified view file does not exist, this line will terminate the script execution and display the error message "View does not exist."
+
+In summary, the Controller class serves as the base controller for the web application, providing methods to load models and views, following the Model-View-Controller (MVC) pattern.
+
+After we have built the above code we can head back to our `Pages.php` file within our `controller` folder and update the code to accept and use the `Controller` base class:
+
+```php
+<?php
+    class Pages extends Controller{
+
+        public function __construct(){
+
+        }
+
+        public function index(){
+            $data = array("tile"=>"Welcome");
+            $this->view("pages/index",$data);
+        }
+
+        public function about(){
+            $data = array("tile"=>"About");
+            $this->view("pages/about", $data);
+        }
+    }
 ?>
 ```
